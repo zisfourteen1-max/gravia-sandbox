@@ -1,0 +1,86 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: #0d1526; color: #e8eefc;
+}
+#app { display: flex; flex-direction: column; height: 100vh; }
+
+/* ---- top bar ---- */
+#topbar {
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  padding: 8px 16px; background: linear-gradient(180deg, #16233f, #101a30);
+  border-bottom: 1px solid #2a3a5c; z-index: 5;
+}
+.brand { display: flex; align-items: baseline; gap: 8px; }
+.logo {
+  font-size: 24px; font-weight: 900; letter-spacing: 3px;
+  background: linear-gradient(90deg, #ffd166, #ff6b6b, #6bcBff);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.tag { font-size: 12px; color: #8fa3c8; letter-spacing: 1px; text-transform: uppercase; }
+.controls { display: flex; align-items: center; gap: 14px; flex: 1; }
+.slider { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #b9c6e2; }
+.slider input[type="range"] { width: 110px; accent-color: #ffd166; }
+.slider span { min-width: 34px; font-weight: 700; color: #fff; }
+.btn {
+  background: #22345c; color: #e8eefc; border: 1px solid #3a4f7d; border-radius: 8px;
+  padding: 7px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.btn:hover { background: #2c4472; }
+.btn.active { background: #ffd166; color: #231a05; border-color: #ffd166; }
+.btn.big { padding: 10px 18px; font-size: 15px; }
+.score { display: flex; gap: 16px; font-size: 13px; color: #b9c6e2; }
+.score b { color: #ffd166; }
+
+/* ---- toolbar ---- */
+#toolbar {
+  position: absolute; left: 12px; top: 64px; z-index: 4; width: 148px;
+  background: rgba(13, 21, 38, 0.92); border: 1px solid #2a3a5c; border-radius: 12px;
+  padding: 10px; display: flex; flex-direction: column; gap: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+.tool-group { display: flex; flex-direction: column; gap: 6px; }
+.tool-sep { height: 1px; background: #2a3a5c; }
+.tool {
+  display: flex; align-items: center; gap: 9px; width: 100%; text-align: left;
+  background: #182642; color: #dbe4f7; border: 1px solid #2c3f68; border-radius: 9px;
+  padding: 7px 9px; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.tool:hover { background: #21345c; }
+.tool.active { background: #ffd166; color: #231a05; border-color: #ffd166; }
+.tool .icon { font-size: 17px; width: 22px; text-align: center; }
+.tool .key {
+  margin-left: auto; font-size: 10px; color: #8fa3c8; background: #0d1526;
+  border: 1px solid #2c3f68; border-radius: 4px; padding: 1px 5px;
+}
+.tool.active .key { color: #6b5a1e; border-color: #b89b3d; background: #fff3cf; }
+.preset-label { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: #8fa3c8; }
+.hint { font-size: 11px; line-height: 1.45; color: #8fa3c8; }
+
+/* ---- stage ---- */
+#stage { position: relative; flex: 1; min-height: 0; }
+#game { display: block; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
+#toast {
+  position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
+  background: rgba(13, 21, 38, 0.92); border: 1px solid #3a4f7d; border-radius: 8px;
+  padding: 8px 14px; font-size: 13px; color: #ffe9a8; opacity: 0; transition: opacity .25s;
+  pointer-events: none; white-space: nowrap;
+}
+#toast.show { opacity: 1; }
+#banner {
+  position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%);
+  text-align: center; background: rgba(13, 21, 38, 0.94); border: 2px solid #ffd166;
+  border-radius: 16px; padding: 26px 34px; box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
+}
+#banner.hidden { display: none; }
+.banner-title { font-size: 34px; font-weight: 900; letter-spacing: 4px; color: #ffd166; }
+.banner-sub { margin: 8px 0 16px; color: #b9c6e2; font-size: 14px; }
+
+/* ---- help bar ---- */
+#helpbar {
+  display: flex; gap: 18px; align-items: center; padding: 7px 16px;
+  background: #101a30; border-top: 1px solid #2a3a5c; font-size: 12px; color: #8fa3c8;
+}
+#helpbar b { color: #e8eefc; }
+#helpbar .credit { margin-left: auto; }
